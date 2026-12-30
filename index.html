@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#111817" />
+  <title>Wreckscape — Crash Sandbox</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport" aria-label="3D driving sandbox"></div>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wreckscape home"><span class="brand-mark">W</span><span>WRECK<span class="brand-light">SCAPE</span><small>OPEN CRASH SANDBOX</small></span></a>
+      <div class="top-center"><span class="live-dot"></span> FREE ROAM <i></i> PHYSICS PLAYGROUND</div>
+      <button class="icon-btn" id="camera-btn" title="Change camera (C)" aria-label="Change camera"><span>◉</span><kbd>C</kbd></button>
+    </header>
+    <section class="mission-card">
+      <div class="eyebrow"><span class="eyebrow-line"></span> TEST ZONE 04 <span class="pill">LIVE</span></div>
+      <h1>MAKE<br /><em>SOME</em> <b>NOISE.</b></h1>
+      <p>Nothing to win. Nothing to lose.<br />Just you, the open road, and bad ideas.</p>
+      <div class="card-rule"></div>
+      <div class="weather"><span class="sun-icon">◒</span><span><b>GOLDEN HOUR</b><small>Clear skies · 21°C</small></span><span class="weather-value">14:32</span></div>
+    </section>
+    <section class="stats-card">
+      <div class="stat-heading"><span>VEHICLE TELEMETRY</span><span class="signal"><i></i><i></i><i></i></span></div>
+      <div class="speed-row"><div class="speed-number" id="speed">000</div><span>KM/H</span></div>
+      <div class="speed-track"><i id="speed-fill"></i></div>
+      <div class="telemetry"><div><span>ENGINE</span><b id="engine-state">IDLE</b></div><div><span>CONDITION</span><b><i class="health-dot"></i><span id="condition">100</span>%</b></div></div>
+      <div class="damage-meter"><i id="damage-fill"></i></div>
+      <div class="impact-row"><span>IMPACTS</span><b id="impact-count">00</b></div>
+    </section>
+    <div class="crosshair" aria-hidden="true"><i></i><b></b></div>
+    <div class="toast" id="toast"><span>✦</span><b>HARD IMPACT</b><small>Vehicle damage sustained</small></div>
+    <footer class="bottom-bar">
+      <div class="controls-hint"><span class="keycap">W</span><span class="key-stack"><span><i class="keycap">A</i><i class="keycap">S</i><i class="keycap">D</i></span><small>DRIVE</small></span><span class="hint-divider"></span><span><i class="keycap wide">SPACE</i><small>HANDBRAKE</small></span><span class="hint-divider"></span><span><i class="keycap">R</i><small>RESET</small></span></div>
+      <button class="reset-btn" id="reset-btn"><span>↻</span> RESET VEHICLE</button>
+      <div class="world-coords"><span class="coords-icon">⌖</span><span><b id="coords">000.0 / 000.0</b><small>FREE ROAM AREA</small></span></div>
+    </footer>
+    <div class="mobile-controls" aria-label="Touch driving controls">
+      <div class="touch-cluster steer"><button data-key="a" aria-label="Steer left">‹</button><button data-key="d" aria-label="Steer right">›</button></div>
+      <div class="touch-cluster drive"><button data-key="s" aria-label="Reverse">↓</button><button data-key="w" aria-label="Accelerate">↑</button><button data-key=" " aria-label="Handbrake">✦</button></div>
+    </div>
+    <div class="loading" id="loading"><div class="loader-mark">W</div><span>BUILDING THE PLAYGROUND</span><i><b></b></i></div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>
