@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#09151d" />
+  <title>APEX — Stock Car Showdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game">
+    <canvas id="view" aria-label="3D stock car race"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">A</span><span>APEX<span class="brand-sub">MOTORSPORT</span></span></div>
+      <div class="event"><span class="live-dot"></span><span>RACE DAY</span><i></i><strong>CEDAR RIDGE 400</strong></div>
+      <button class="icon-btn" id="soundBtn" aria-label="Toggle sound">♫ <span>SOUND</span></button>
+    </header>
+    <section class="race-hud" id="raceHud" hidden>
+      <div class="position-card"><span class="eyebrow">POSITION</span><strong id="position">01<span>/ 06</span></strong></div>
+      <div class="lap-card"><span class="eyebrow">LAP</span><strong><span id="lap">1</span><small> / 3</small></strong><div class="lap-progress"><i id="lapProgress"></i></div></div>
+      <div class="timer-card"><span class="eyebrow">TIME</span><strong id="timer">00:00.00</strong></div>
+      <div class="race-status"><span class="status-pill" id="statusPill">GREEN FLAG</span><span class="best-time">BEST <b id="bestTime">--:--.--</b></span></div>
+    </section>
+    <section class="speed-panel" id="speedPanel" hidden>
+      <div class="speed-readout"><strong id="speed">000</strong><span>MPH</span></div>
+      <div class="gear-row"><span>GEAR</span><b id="gear">1</b><span class="rpm"><i id="rpmBar"></i></span></div>
+    </section>
+    <div class="map-panel" id="mapPanel" hidden><span class="eyebrow">TRACK MAP</span><canvas id="minimap" width="180" height="120"></canvas></div>
+    <div class="prompt" id="prompt" hidden><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>DRIVE</span><i></i><span class="keycap">SPACE</span><span>PAUSE</span></div>
+    <div class="countdown" id="countdown" hidden>3</div>
+    <section class="overlay" id="intro">
+      <div class="intro-copy"><div class="overline"><span class="overline-line"></span>THE GRID IS YOURS</div><h1>OWN THE<br><em>OVAL.</em></h1><p>Six drivers. Three laps. One shot at the checkered flag.</p>
+        <div class="event-details"><div><span class="eyebrow">CIRCUIT</span><b>CEDAR RIDGE SPEEDWAY</b></div><div><span class="eyebrow">RACE DISTANCE</span><b>3 LAPS <i>·</i> 1.2 MI</b></div><div><span class="eyebrow">CONDITIONS</span><b><span class="sun-icon">☀</span> CLEAR <i>·</i> 76°F</b></div></div>
+        <button class="start-btn" id="startBtn"><span>START YOUR ENGINES</span><b>↗</b></button>
+        <div class="controls-note"><span class="keycap">W</span><span class="keycap">A</span><span class="keycap">S</span><span class="keycap">D</span><span>TO DRIVE</span><span class="control-divider"></span><span class="keycap">SPACE</span><span>PAUSE</span></div>
+      </div>
+      <div class="hero-art"><div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-number">23</div><div class="hero-caption"><span>NO. 23</span><i></i><span>STOCK CAR SERIES</span></div><div class="hero-stripe"></div></div>
+    </section>
+    <section class="overlay result-overlay" id="pause" hidden><div class="result-box"><div class="overline"><span class="overline-line"></span>RACE PAUSED</div><h2>TAKE A<br><em>BREATHER.</em></h2><p>Your place on the grid is waiting.</p><button class="start-btn" id="resumeBtn"><span>RESUME RACE</span><b>↗</b></button></div></section>
+    <section class="overlay result-overlay" id="result" hidden><div class="result-box"><div class="overline"><span class="overline-line"></span><span id="resultKicker">CHECKERED FLAG</span></div><h2 id="resultTitle">RACE<br><em>COMPLETE.</em></h2><p id="resultCopy">A great run around Cedar Ridge.</p><div class="result-stats"><div><span class="eyebrow">FINISH</span><b id="finishPos">1ST</b></div><div><span class="eyebrow">TOTAL TIME</span><b id="finishTime">00:00.00</b></div><div><span class="eyebrow">BEST LAP</span><b id="finishBest">--:--.--</b></div></div><button class="start-btn" id="againBtn"><span>RACE AGAIN</span><b>↗</b></button></div></section>
+    <div class="mobile-controls" id="mobileControls" hidden><div class="steer-controls"><button data-control="left">◀</button><button data-control="right">▶</button></div><div class="pedal-controls"><button data-control="brake">BRAKE</button><button class="gas" data-control="gas">GAS</button></div></div>
+    <footer class="footer"><span>APEX MOTORSPORT <b>©</b> 2025</span><span>SIMULATED RACING EXPERIENCE <i></i> WEBGL</span><span>BUILT FOR THE BRAVE <b>↗</b></span></footer>
+  </main>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"}}
+  </script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
